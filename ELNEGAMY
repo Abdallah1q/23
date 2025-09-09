@@ -1,0 +1,323 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Building2, Landmark, TrendingUp, ShieldCheck, Phone, Mail, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
+
+// ------------------------------
+// EL negamy — Real Estate Investment
+// Single-file React component (Tailwind CSS)
+// ------------------------------
+
+const features = [
+  {
+    icon: <Landmark className="h-6 w-6" aria-hidden/>,
+    title: "Institutional-Grade Strategy",
+    desc: "We combine disciplined underwriting with on-the-ground insights to source resilient, inflation-hedging assets.",
+  },
+  {
+    icon: <TrendingUp className="h-6 w-6" aria-hidden/>,
+    title: "Targeted Risk-Adjusted Returns",
+    desc: "Balanced exposure across income-producing and value-add opportunities with clear exit horizons.",
+  },
+  {
+    icon: <ShieldCheck className="h-6 w-6" aria-hidden/>,
+    title: "Aligned & Transparent",
+    desc: "We co-invest alongside our clients and report with institutional transparency every step of the way.",
+  },
+];
+
+const stats = [
+  { value: "$120M+", label: "Capital Deployed" },
+  { value: "9.2%", label: "Net IRR on Core+*" },
+  { value: "18–36 mo", label: "Typical Hold Period" },
+  { value: "12+", label: "Active Markets" },
+];
+
+const properties = [
+  {
+    tag: "Core+ | Offices",
+    title: "El Gouna Business Hub",
+    location: "Red Sea, Egypt",
+    blurb: "Class-A corporate campus with long-term leases and index-linked rent escalations.",
+    img: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    tag: "Value-Add | Residential",
+    title: "New Cairo Residences",
+    location: "New Cairo, Egypt",
+    blurb: "Low-density community repositioned with premium amenities to lift NOI and absorption.",
+    img: "https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    tag: "Income | Logistics",
+    title: "Smart Park Logistics",
+    location: "6th of October City, Egypt",
+    blurb: "Grade-A warehousing in a supply-constrained corridor with blue-chip tenants.",
+    img: "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1600&auto=format&fit=crop",
+  },
+];
+
+const navItems = [
+  { href: "#approach", label: "Approach" },
+  { href: "#portfolio", label: "Portfolio" },
+  { href: "#why", label: "Why Us" },
+  { href: "#contact", label: "Contact" },
+];
+
+export default function ElNegamySite() {
+  return (
+    <div className="min-h-screen bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+      {/* Navbar */}
+      <header className="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-neutral-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            <a href="#home" className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-2xl bg-neutral-900 text-white grid place-items-center shadow-sm">
+                <Building2 className="h-4 w-4" aria-hidden/>
+              </div>
+              <span className="font-semibold tracking-wide">EL negamy</span>
+            </a>
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              {navItems.map((item) => (
+                <a key={item.href} href={item.href} className="hover:text-neutral-600 transition-colors">
+                  {item.label}
+                </a>
+              ))}
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-2xl border border-neutral-900 px-4 py-2 text-sm font-medium hover:bg-neutral-900 hover:text-white transition-colors">
+                Get in touch
+                <ArrowRight className="h-4 w-4" aria-hidden/>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,0,0,0.04),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(0,0,0,0.05),transparent_50%)]" aria-hidden/>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl"
+          >
+            <p className="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1 text-xs text-neutral-600 bg-white/70">
+              <CheckCircle2 className="h-4 w-4" aria-hidden/>
+              Institutional discipline. Boutique access.
+            </p>
+            <h1 className="mt-6 text-4xl sm:text-5xl font-semibold leading-tight tracking-tight">
+              Real Estate Investments built for
+              <span className="block">clarity, income, and growth.</span>
+            </h1>
+            <p className="mt-4 text-neutral-600 text-lg">
+              EL negamy partners with investors to acquire, operate, and optimize high-conviction assets across Egypt and select MENA markets.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-2xl bg-neutral-900 text-white px-5 py-3 text-sm font-medium shadow-sm hover:shadow transition-shadow">
+                Request a call
+                <ArrowRight className="h-4 w-4" aria-hidden/>
+              </a>
+              <a href="#portfolio" className="inline-flex items-center gap-2 rounded-2xl border border-neutral-300 px-5 py-3 text-sm font-medium hover:border-neutral-900 transition-colors">
+                View portfolio
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Stats */}
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-neutral-200 p-6 text-center bg-white/60">
+                <div className="text-2xl font-semibold">{s.value}</div>
+                <div className="text-xs text-neutral-500 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <p className="text-[10px] text-neutral-400 mt-3">*Backtested/illustrative only. Not financial advice.</p>
+        </div>
+      </section>
+
+      {/* Approach */}
+      <section id="approach" className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-10 items-start">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Our investment approach</h2>
+              <p className="mt-4 text-neutral-600">
+                We focus on cash-flowing assets in high-demand submarkets, complemented by selective value-add projects where we can unlock operational alpha.
+                Our underwriting prioritizes downside protection, conservative leverage, and clear value-creation levers.
+              </p>
+              <div className="mt-6 grid sm:grid-cols-3 gap-4">
+                {features.map((f) => (
+                  <div key={f.title} className="rounded-2xl border border-neutral-200 p-5 bg-white/70">
+                    <div className="mb-3 text-neutral-900">{f.icon}</div>
+                    <div className="font-medium">{f.title}</div>
+                    <div className="text-sm text-neutral-600 mt-1">{f.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl overflow-hidden border border-neutral-200 shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop"
+                alt="Modern real estate skyline"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section id="portfolio" className="py-20 bg-neutral-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Selected portfolio</h2>
+              <p className="mt-2 text-neutral-600">A snapshot of recent focus areas across offices, residential, and logistics.</p>
+            </div>
+            <a href="#contact" className="hidden md:inline-flex items-center gap-2 rounded-2xl border border-neutral-900 px-4 py-2 text-sm font-medium hover:bg-neutral-900 hover:text-white transition-colors">
+              Discuss an opportunity
+              <ArrowRight className="h-4 w-4" aria-hidden/>
+            </a>
+          </div>
+
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {properties.map((p) => (
+              <article key={p.title} className="group rounded-3xl overflow-hidden border border-neutral-200 bg-white shadow-sm">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={p.img} alt={p.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <div className="text-xs text-neutral-500">{p.tag}</div>
+                  <h3 className="mt-1 font-medium">{p.title}</h3>
+                  <div className="mt-1 text-sm text-neutral-600 flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden/> {p.location}
+                  </div>
+                  <p className="mt-2 text-sm text-neutral-600">{p.blurb}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section id="why" className="py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Why invest with EL negamy</h2>
+              <ul className="mt-6 space-y-4">
+                {[
+                  "Local sourcing team with national reach",
+                  "Hands-on asset management to drive NOI",
+                  "Clear, investor-first reporting cadence",
+                  "Partnerships with top-tier operators and lenders",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 mt-0.5" aria-hidden/>
+                    <span className="text-neutral-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl border border-neutral-200 p-6 bg-white/70">
+              <h3 className="font-medium">Investor Profile</h3>
+              <p className="text-sm text-neutral-600 mt-2">
+                We work with sophisticated individual and institutional investors seeking transparent, resilient real estate exposure.
+              </p>
+              <div className="mt-4 grid sm:grid-cols-2 gap-3">
+                {[
+                  { k: "Minimum Ticket", v: "$50,000" },
+                  { k: "Structures", v: "SPV / JV / Fund" },
+                  { k: "Sectors", v: "Residential, Offices, Logistics" },
+                  { k: "Geographies", v: "Egypt + select MENA" },
+                ].map((row) => (
+                  <div key={row.k} className="rounded-xl border border-neutral-200 p-4">
+                    <div className="text-xs text-neutral-500">{row.k}</div>
+                    <div className="text-sm font-medium mt-1">{row.v}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-20 bg-neutral-50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Let’s talk</h2>
+              <p className="mt-3 text-neutral-600">Tell us about your objectives and timeline. We’ll share a tailored view of suitable opportunities and our current pipeline.</p>
+              <div className="mt-6 space-y-3 text-sm text-neutral-700">
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden/> +20 (XXX) XXX-XXXX</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4" aria-hidden/> invest@elnegamy.com</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden/> Cairo, Egypt</p>
+              </div>
+            </div>
+            <form className="rounded-3xl border border-neutral-200 p-6 bg-white shadow-sm space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs text-neutral-600">First name</label>
+                  <input required placeholder="Mohamed" className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900" />
+                </div>
+                <div>
+                  <label className="text-xs text-neutral-600">Last name</label>
+                  <input required placeholder="Ali" className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900" />
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs text-neutral-600">Email</label>
+                  <input type="email" required placeholder="you@example.com" className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900" />
+                </div>
+                <div>
+                  <label className="text-xs text-neutral-600">Phone</label>
+                  <input placeholder="+20 …" className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900" />
+                </div>
+              </div>
+              <div>
+                <label className="text-xs text-neutral-600">Investment goal</label>
+                <select className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900">
+                  <option>Income</option>
+                  <option>Growth</option>
+                  <option>Diversification</option>
+                  <option>Capital preservation</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-xs text-neutral-600">Message</label>
+                <textarea rows={4} placeholder="Tell us about your goals, timeline, and preferred sectors…" className="mt-1 w-full rounded-xl border border-neutral-300 px-3 py-2 outline-none focus:ring-2 focus:ring-neutral-900" />
+              </div>
+              <button className="w-full rounded-2xl bg-neutral-900 text-white px-4 py-3 text-sm font-medium hover:shadow">
+                Send inquiry
+              </button>
+              <p className="text-[10px] text-neutral-400 text-center">By submitting, you agree to our terms. We’ll never share your data.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <div className="h-7 w-7 rounded-xl bg-neutral-900 text-white grid place-items-center"><Building2 className="h-4 w-4" aria-hidden/></div>
+              <span className="font-medium">EL negamy</span>
+            </div>
+            <p className="text-xs text-neutral-500">© {new Date().getFullYear()} EL negamy. All rights reserved.</p>
+            <div className="flex items-center gap-4 text-xs text-neutral-600">
+              <a href="#" className="hover:text-neutral-900">Terms</a>
+              <a href="#" className="hover:text-neutral-900">Privacy</a>
+              <a href="#contact" className="hover:text-neutral-900">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
